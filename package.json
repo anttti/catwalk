@@ -1,0 +1,13 @@
+{
+  "name": "catwalk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Match-3 roguelike. Plain JavaScript, no build step.",
+  "scripts": {
+    "start": "npx --yes http-server . -p 8080 -c-1",
+    "check": "node tools/check.js",
+    "tune": "node tools/tune.js 80 w",
+    "runs": "node tools/runs.js 14",
+    "winrates": "node tools/winrates.js"
+  }
+}
