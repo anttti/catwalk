@@ -44,6 +44,14 @@ Phases made with `snap()` carry `moves`, `goals`, and `boss`. The `bad` phase (a
 - **Which goals each land uses:** `TYPES` in `levels.js`.
 - **Move limits:** the generated `TUNED` line in `levels.js`. Use the tuner instead of editing it by hand.
 
+## Install and offline play
+
+The game is a web app that can be installed and played with no connection. Host the folder on any HTTPS server, open it once, then use *Add to Home Screen* or the browser's install button. `sw.js` stores every file on that first visit.
+
+**Run `npm run sw` before you deploy a change.** It updates the version in `sw.js`; without that, players keep the old files. `npm run check` fails if you forget. Players get the update the next time they open the game after fully closing it.
+
+The service worker is off on `localhost` so edits show up at once. To test offline play, open `http://127.0.0.1:8080`.
+
 ## Translations
 
 The game follows the browser's language until the player picks one in Settings. To add text, wrap the English in `tr('…')` and add the Finnish to `FI` in `js/i18n.js`. If you reword English text, update its key there too; `npm run check` reports missing and leftover keys. To add a language, add an entry to `LANGS`.
@@ -72,4 +80,4 @@ Game.S.embers = 5000; Game.save();
 Game.playLevel(Game.NODES.find(n => n.level === 75)); // needs an active journey
 ```
 
-Fonts (Grandstander and Nunito) load from Google Fonts. Offline, the game falls back to system fonts.
+Fonts (Grandstander and Nunito, both under the Open Font License) are in `fonts/`.

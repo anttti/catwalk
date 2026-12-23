@@ -5,12 +5,15 @@
 <title>Catwalk</title>
 <meta name="claude:search" content="Catwalk is a match-3 puzzle game with a roguelike journey. You swap gems to light lanterns across six illustrated lands, choosing your way through 150 levels on a branching world map, fighting six guardians, collecting charms for one run and learning skills that stay forever. Similar in genre to Candy Crush or Bejeweled, with a grey cat hero and a bright storybook look.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2f6b46">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800;900&family=Nunito:wght@600;700;800&display=swap">
+<meta name="theme-color" content="#8fd0d6">
+<!-- Do not add apple-mobile-web-app-status-bar-style "black-translucent": with it, #edge cannot stop the iOS 27 top blur. -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-screen="title">
+<div id="edge" aria-hidden="true"></div>
 <canvas id="bg" aria-hidden="true"></canvas>
 <main>
   <section id="title">

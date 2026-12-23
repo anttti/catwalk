@@ -41,7 +41,9 @@ function go(n) {
   if (n === 'title') { paintTitle(); Snd.music(S.run ? landOf() : 0); } if (n === 'map') { Snd.music(landOf()); drawMap(); setTimeout(pending, 350); }
 }
 const landOf = () => { const r = S.run; if (!r || r.node === null) return 0; const n = NODES[r.node]; return n.type === 'boss' ? Math.min(5, n.land + 1) : n.land; };
-function scene(land, title) { const c = $('#bg'), d = Math.min(1.5, devicePixelRatio || 1); Art.scene(c, innerWidth, innerHeight, land, d, title ? { horizon: .5, sun: innerWidth > 800 ? .8 : .78, scale: Math.max(1, Math.min(1.5, innerWidth / 800)), clear: [innerWidth > 800 ? .72 : .5, innerWidth > 800 ? 230 : 150] } : { horizon: .3 }); }
+// The status bar takes its colour from here: theme-color in browsers, #edge in the installed iOS app.
+let sky = ''; function edge(c) { if (c === sky) return; sky = c; document.documentElement.style.setProperty('--sky', c); $('meta[name=theme-color]').content = c; }
+function scene(land, title) { edge(Art.PAL[land].sky[0]); const c = $('#bg'), d = Math.min(1.5, devicePixelRatio || 1); Art.scene(c, innerWidth, innerHeight, land, d, title ? { horizon: .5, sun: innerWidth > 800 ? .8 : .78, scale: Math.max(1, Math.min(1.5, innerWidth / 800)), clear: [innerWidth > 800 ? .72 : .5, innerWidth > 800 ? 230 : 150] } : { horizon: .3 }); }
 function paintTitle() {
   scene(0, true); const lit = Object.keys(S.lit).length, r = S.run; $('#hero').innerHTML = Art.catFull('');
   $('#tmenu').innerHTML = (r ? `<button class="main big" data-a="go">${tr('Continue')}</button><p class="sub">${tr('{land}, {n} {n|heart|hearts} left', { land: tr(LANDS[landOf()].name), n: r.hearts })}</p>` : `<button class="main big" data-a="new">${S.stats.runs ? tr('New journey') : tr('Set out')}</button>`) + `<div class="row">${S.stats.runs || S.embers ? `<button class="alt" data-a="den">${ic('flame')}${tr('Skills')}</button>` : ''}<button class="alt" data-a="help">${ic('book')}${tr('Guide')}</button><button class="alt" data-a="opt">${ic('gear')}${tr('Settings')}</button></div>` + (lit ? `<div class="litbar"><i style="width:${lit / 1.5}%"></i><span>${tr('{n} of 150 lanterns lit', { n: lit })}</span></div>` : '');
@@ -96,7 +98,8 @@ const litIn = l => NODES.filter(n => n.land === l && n.level && S.lit[n.level]).
 function place(n) { const t = $('#token'); if (n) { const p = npos(n); t.style.left = p.x + 'px'; t.style.top = ypix(n) - 14 + 'px'; } else { t.style.left = MW / 2 + 'px'; t.style.top = HT - BASE - 88 + 'px'; } }
 const painted = new Set();
 function paintLands() {
-  const sc = $('#scroll'), a = sc.scrollTop - 250, b = a + sc.clientHeight + 500; for (let l = 0; l < 6; l++) {
+  if (screen !== 'map') return; const sc = $('#scroll'); edge(Art.PAL[Math.max(0, Math.min(5, Math.floor((HT - BASE - sc.scrollTop) / LH)))].hills[1]);
+  const a = sc.scrollTop - 250, b = a + sc.clientHeight + 500; for (let l = 0; l < 6; l++) {
     const t = HT - BASE - (l + 1) * LH - TOP, vis = t < b && t + LH + TOP > a, c = $('#land' + l); if (!c) return;
     if (vis && !painted.has(l)) { painted.add(l); const loc = n => ({ x: npos(n).x, y: LH - npos(n).y - (n.land - l) * LH }), mine = NODES.filter(n => n.land === l), ed = []; NODES.forEach(n => n.next.forEach(m => { if (n.land === l || NODES[m].land === l) ed.push([loc(n), loc(NODES[m])]); })); if (l === 0) mine.filter(n => n.row === 0).forEach(n => ed.push([{ x: MW / 2, y: LH - 40 }, loc(n)])); Art.mapLand(c, MW, LH + (l ? 0 : BASE), l, Math.min(MW > 1100 ? 1.25 : 1.6, devicePixelRatio || 1), mine.map(loc).concat([{ x: MW / 2, y: LH - 50 }]), ed, TOP); }
     if (!vis && painted.has(l)) { painted.delete(l); c.width = c.height = 0; }
@@ -211,6 +214,9 @@ function settings() {
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (screen === 'title') paintTitle(); if (screen === 'map') { const m = $('#modal.on'); if ($('#scroll').clientWidth !== MW) drawMap(); if (!m) pending(); } if (screen === 'level' && Play.view) scene(Play.view.def.land); }, 180); });
 addEventListener('pointerdown', () => Snd.init(), { capture: true }); document.addEventListener('visibilitychange', () => { document.hidden ? Snd.hush() : Snd.wake(); if (document.hidden && cloudOk) push(); });
 window.Game = { get S() { return S; }, go, save, playLevel, won, NODES };
-applyOpt(); document.querySelector('link[rel=icon]') || 0; go('title');
+applyOpt(); go('title');
+// Not on localhost, where cached files would hide edits. Use http://127.0.0.1 to test offline play.
+if (navigator.serviceWorker && location.hostname !== 'localhost') navigator.serviceWorker.register('sw.js').catch(() => {});
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 if (document.fonts && document.fonts.load) document.fonts.load('900 30px Grandstander').catch(() => {});
 })();
