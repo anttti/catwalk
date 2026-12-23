@@ -20,6 +20,7 @@ Scripts load in this order and share globals on `window`.
 
 | File | Global | What it does |
 | --- | --- | --- |
+| `js/i18n.js` | `tr` | English and Finnish. English text is the key; `tr('…')` looks it up. |
 | `js/engine.js` | `Board` | Match-3 rules with no drawing. Every action returns a list of phases. Also runs in Node. |
 | `js/levels.js` | `World` | Lands, map nodes and roads, board shapes, and the level generator (`levelDef(n)`). |
 | `js/data.js` | `Data` | Skills, tricks, charms, prices, and level rewards. |
@@ -43,12 +44,16 @@ Phases made with `snap()` carry `moves`, `goals`, and `boss`. The `bad` phase (a
 - **Which goals each land uses:** `TYPES` in `levels.js`.
 - **Move limits:** the generated `TUNED` line in `levels.js`. Use the tuner instead of editing it by hand.
 
+## Translations
+
+The game follows the browser's language until the player picks one in Settings. To add text, wrap the English in `tr('…')` and add the Finnish to `FI` in `js/i18n.js`. If you reword English text, update its key there too; `npm run check` reports missing and leftover keys. To add a language, add an entry to `LANGS`.
+
 ## Balance tools
 
 These need Node. A bot plays the real engine.
 
 ```
-npm run check      # looks for broken boards; bad, groups, and stuck should be 0
+npm run check      # looks for missing translations and broken boards; bad, groups, and stuck should be 0
 npm run winrates   # win rate per land for each charm and trick
 npm run runs       # simulates whole playthroughs, buying skills between runs
 npm run tune       # recalculates move limits, level sizes, and guardian health

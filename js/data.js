@@ -7,29 +7,29 @@ const BRANCHES = [
   { id: 'luck', name: 'Luck', color: '#2f9a62' }, { id: 'tail', name: 'Tails', color: '#2b7fb8' }
 ];
 const SKILLS = [
-  { id: 'heart', b: 'den', icon: 'heart', name: 'Warm den', cost: [40, 110, 240], text: r => `Start every run with ${r} more heart${r > 1 ? 's' : ''}.` },
-  { id: 'paws', b: 'den', icon: 'paw', name: 'Steady paws', need: 'heart', cost: [50, 140, 280], text: r => `${r} extra move${r > 1 ? 's' : ''} on every level.` },
-  { id: 'wind', b: 'den', icon: 'wind', name: 'Second wind', need: 'paws', cost: [90, 200], text: r => `Once in each land, running out of moves gives you ${r * 2 + 1} more.` },
-  { id: 'rest', b: 'den', icon: 'tent', name: 'Deep sleep', need: 'wind', cost: [80], text: () => 'Camps heal 2 hearts, not 1.' },
-  { id: 'home', b: 'den', icon: 'shield', name: 'Homeward', need: 'rest', cost: [260], text: () => 'Guardians restore all your hearts when beaten.' },
+  { id: 'heart', b: 'den', icon: 'heart', name: 'Warm den', cost: [40, 110, 240], text: r => tr('Start every run with {n} more {n|heart|hearts}.', { n: r }) },
+  { id: 'paws', b: 'den', icon: 'paw', name: 'Steady paws', need: 'heart', cost: [50, 140, 280], text: r => tr('{n} extra {n|move|moves} on every level.', { n: r }) },
+  { id: 'wind', b: 'den', icon: 'wind', name: 'Second wind', need: 'paws', cost: [90, 200], text: r => tr('Once in each land, running out of moves gives you {n} more.', { n: r * 2 + 1 }) },
+  { id: 'rest', b: 'den', icon: 'tent', name: 'Deep sleep', need: 'wind', cost: [80], text: () => tr('Camps heal 2 hearts, not 1.') },
+  { id: 'home', b: 'den', icon: 'shield', name: 'Homeward', need: 'rest', cost: [260], text: () => tr('Guardians restore all your hearts when beaten.') },
 
-  { id: 'kindle', b: 'hunt', icon: 'flame', name: 'Kindling', cost: [35, 120, 260], text: r => `Start every level with ${r} power gem${r > 1 ? 's' : ''} on the board.` },
-  { id: 'bane', b: 'hunt', icon: 'claw', name: 'Guardian’s bane', need: 'kindle', cost: [50, 120, 220], text: r => `Deal ${r * 12}% more damage to guardians.` },
-  { id: 'streak', b: 'hunt', icon: 'chain', name: 'Hot streak', need: 'bane', cost: [130, 260], text: r => `A chain of 3 turns ${r > 1 ? '2 gems' : 'a gem'} into power gems.` },
-  { id: 'swarm', b: 'hunt', icon: 'fly', name: 'Swarm', need: 'streak', cost: [240], text: () => 'Fireflies strike one more target.' },
-  { id: 'spark', b: 'hunt', icon: 'prism', name: 'First light', need: 'swarm', cost: [380], text: () => 'Start hard levels and guardians with a prism.' },
+  { id: 'kindle', b: 'hunt', icon: 'flame', name: 'Kindling', cost: [35, 120, 260], text: r => tr('Start every level with {n} power {n|gem|gems} on the board.', { n: r }) },
+  { id: 'bane', b: 'hunt', icon: 'claw', name: 'Guardian’s bane', need: 'kindle', cost: [50, 120, 220], text: r => tr('Deal {n}% more damage to guardians.', { n: r * 12 }) },
+  { id: 'streak', b: 'hunt', icon: 'chain', name: 'Hot streak', need: 'bane', cost: [130, 260], text: r => r > 1 ? tr('A chain of 3 turns 2 gems into power gems.') : tr('A chain of 3 turns a gem into a power gem.') },
+  { id: 'swarm', b: 'hunt', icon: 'fly', name: 'Swarm', need: 'streak', cost: [240], text: () => tr('Fireflies strike one more target.') },
+  { id: 'spark', b: 'hunt', icon: 'prism', name: 'First light', need: 'swarm', cost: [380], text: () => tr('Start hard levels and guardians with a prism.') },
 
-  { id: 'nose', b: 'luck', icon: 'coin', name: 'Quick nose', cost: [25, 70, 140], text: r => `Find ${r * 20}% more coins.` },
-  { id: 'bag', b: 'luck', icon: 'bag', name: 'Packed bag', need: 'nose', cost: [70, 180], text: r => r > 1 ? 'Start every run by choosing 1 of 3 charms.' : 'Start every run with a random charm.' },
-  { id: 'eye', b: 'luck', icon: 'eye', name: 'Keen eye', need: 'bag', cost: [160], text: () => 'Choose from 4 charms, not 3.' },
-  { id: 'ember', b: 'luck', icon: 'ember', name: 'Ember heart', need: 'eye', cost: [80, 170, 280], text: r => `Earn ${r * 15}% more embers.` },
-  { id: 'haggle', b: 'luck', icon: 'scale', name: 'Haggler', need: 'ember', cost: [120], text: () => 'Everything at the merchant costs 25% less.' },
+  { id: 'nose', b: 'luck', icon: 'coin', name: 'Quick nose', cost: [25, 70, 140], text: r => tr('Find {n}% more coins.', { n: r * 20 }) },
+  { id: 'bag', b: 'luck', icon: 'bag', name: 'Packed bag', need: 'nose', cost: [70, 180], text: r => r > 1 ? tr('Start every run by choosing 1 of 3 charms.') : tr('Start every run with a random charm.') },
+  { id: 'eye', b: 'luck', icon: 'eye', name: 'Keen eye', need: 'bag', cost: [160], text: () => tr('Choose from 4 charms, not 3.') },
+  { id: 'ember', b: 'luck', icon: 'ember', name: 'Ember heart', need: 'eye', cost: [80, 170, 280], text: r => tr('Earn {n}% more embers.', { n: r * 15 }) },
+  { id: 'haggle', b: 'luck', icon: 'scale', name: 'Haggler', need: 'ember', cost: [120], text: () => tr('Everything at the merchant costs 25% less.') },
 
-  { id: 'quick', b: 'tail', icon: 'bolt', name: 'Quick study', cost: [30, 90, 180], text: r => `Tricks charge ${r * 12}% faster.` },
-  { id: 'tail2', b: 'tail', icon: 'tail', name: 'Second tail', need: 'quick', cost: [100], text: () => 'Carry two tricks at once.' },
-  { id: 'ready', b: 'tail', icon: 'hour', name: 'Head start', need: 'tail2', cost: [60, 150], text: r => `Tricks start every level ${r * 35}% charged.` },
-  { id: 'tail3', b: 'tail', icon: 'tail', name: 'Third tail', need: 'ready', cost: [280], text: () => 'Carry three tricks at once.' },
-  { id: 'master', b: 'tail', icon: 'star', name: 'Trick master', need: 'tail3', cost: [420], text: () => 'Every trick becomes stronger.' }
+  { id: 'quick', b: 'tail', icon: 'bolt', name: 'Quick study', cost: [30, 90, 180], text: r => tr('Tricks charge {n}% faster.', { n: r * 12 }) },
+  { id: 'tail2', b: 'tail', icon: 'tail', name: 'Second tail', need: 'quick', cost: [100], text: () => tr('Carry two tricks at once.') },
+  { id: 'ready', b: 'tail', icon: 'hour', name: 'Head start', need: 'tail2', cost: [60, 150], text: r => tr('Tricks start every level {n}% charged.', { n: r * 35 }) },
+  { id: 'tail3', b: 'tail', icon: 'tail', name: 'Third tail', need: 'ready', cost: [280], text: () => tr('Carry three tricks at once.') },
+  { id: 'master', b: 'tail', icon: 'star', name: 'Trick master', need: 'tail3', cost: [420], text: () => tr('Every trick becomes stronger.') }
 ];
 // Tricks: charged by clearing gems. aim: needs a tile. from: land whose guardian teaches it.
 const TRICKS = [

@@ -50,7 +50,7 @@ class View {
     let end = 0; const made = new Map(); ph.made.forEach(m => m.from.forEach(i => made.set(i, m))); const n = this.combo = ph.chain;
     if (ph.clear.length && !this.finale) Snd.fx('match', Math.min(11, n - 1 + (ph.made.length ? 1 : 0)));
     if (ph.lucky) this.lucky(ph);
-    else if (n > 1 && !this.finale && ph.clear.length) { const c = ph.clear[ph.clear.length >> 1], [r, q] = this.rc(c.i), [x, y] = this.px(q, r); this.text(n > 5 ? 'Blazing! ×' + n : n > 3 ? 'Glowing! ×' + n : 'Chain ×' + n, Math.max(90, Math.min(W - 90, x)), y, this.cs * (.42 + Math.min(n, 7) * .05), '#ffe9a0'); if (n > 3) cat('joy'); }
+    else if (n > 1 && !this.finale && ph.clear.length) { const c = ph.clear[ph.clear.length >> 1], [r, q] = this.rc(c.i), [x, y] = this.px(q, r); this.text((n > 5 ? tr('Blazing!') : n > 3 ? tr('Glowing!') : tr('Chain')) + ' ×' + n, Math.max(90, Math.min(W - 90, x)), y, this.cs * (.42 + Math.min(n, 7) * .05), '#ffe9a0'); if (n > 3) cat('joy'); }
     for (const f of ph.fx) { const T = f.k === 'fly' ? 480 : f.k === 'prism' ? 200 + f.to.length * 28 : 240; end = Math.max(end, f.d + T); this.at(f.d, () => this.effect(f)); }
     for (const c of ph.clear) {
       end = Math.max(end, c.d + 170); const s = this.S.get(c.id); if (!s) continue; const m = made.get(c.i);
@@ -73,7 +73,7 @@ class View {
   }
   lucky(ph) { // a chain that came after the goals were met: coins fly to the counter
     const L = ph.lucky, e = $('#luck'), c = ph.clear.length ? ph.clear[ph.clear.length >> 1].i : this.b.n >> 1, [r, q] = this.rc(c), [x, y] = this.px(q, r);
-    if (!e.classList.contains('on')) { e.classList.add('on'); this.pos = null; } this.text('Lucky! +' + L.pay, Math.max(90, Math.min(W - 90, x)), y, this.cs * (.46 + Math.min(L.n, 10) * .025), '#ffd84a'); Snd.fx('match', Math.min(14, L.n - 1)); cat('joy');
+    if (!e.classList.contains('on')) { e.classList.add('on'); this.pos = null; } this.text(tr('Lucky!') + ' +' + L.pay, Math.max(90, Math.min(W - 90, x)), y, this.cs * (.46 + Math.min(L.n, 10) * .025), '#ffd84a'); Snd.fx('match', Math.min(14, L.n - 1)); cat('joy');
     for (let k = 0; k < L.pay; k++) this.at(k * 70, () => this.send('coin', c, '#luck .ic', () => { this.luckV++; e.querySelector('b').textContent = '+' + this.luckV; bump(e); Snd.fx('coin'); }));
   }
   effect(f) {
@@ -94,19 +94,19 @@ class View {
   }
   async _acorn(ph) { for (const a of ph.got) { const s = this.S.get(a.id); if (s) this.S.delete(a.id); this.glow(a.i, '#ffd27a', 2.4, .4); const k = this.b.goals.findIndex(x => x.t === 'acorn'); this.send('acorn', a.i, '#g' + k + ' i', () => this.bumpGoal(k)); } Snd.fx('acorn'); await this.wait(220); }
   async _convert(ph) { ph.to.forEach((t, k) => this.at(k * (this.finale ? 70 : 90), () => { const s = this.S.get(t.id); if (!s) return; s.p.sp = t.sp; s.sc = .4; this.tween(s, { sc: 1 }, 260, E.back); this.glow(t.i, '#fff6d0', 2.6, .4); Snd.fx('star', k % 5); if (this.finale) this.setMoves(Math.max(0, +$('#moves b').textContent - 1)); })); await this.wait(ph.to.length * 80 + 260); }
-  async _bonus(ph) { const [x, y] = this.px((this.b.w - 1) / 2, this.b.h / 2 - .5); this.text(ph.why + ' +' + ph.n, x, y, this.cs * .5, '#c9f5a8'); Snd.fx('ready'); await this.wait(260); }
+  async _bonus(ph) { const [x, y] = this.px((this.b.w - 1) / 2, this.b.h / 2 - .5); this.text(tr(ph.why) + ' +' + ph.n, x, y, this.cs * .5, '#c9f5a8'); Snd.fx('ready'); await this.wait(260); }
   async _vine(ph) { const o = this.S.get(ph.old); if (o) this.tween(o, { sc: 0 }, 160, E.in, () => this.S.delete(o.id)); this.at(120, () => { const s = this.add(ph.p, ph.j); s.sc = 0; this.tween(s, { sc: 1 }, 280, E.back); Snd.fx('vine'); this.puff(ph.j, '#4f8f35', 7); }); await this.wait(330); }
-  async _fuse(ph) { ph.tick.forEach(t => { const s = this.S.get(t.id); if (s) { s.p.fuse = t.n; if (t.n < 4) { s.sq = .3; this.tween(s, { sq: 0 }, 200); } } }); if (ph.boom.length) { ph.boom.forEach(b => { const s = this.S.get(b.id); if (s) s.p.fuse = 0; this.puff(b.i, '#ff7a2b', 16, 1.5); const [r, c] = this.rc(b.i), [x, y] = this.px(c, r); this.text('−2 moves', x, y, this.cs * .5, '#ffb0a0'); }); Snd.fx('burst'); this.jolt(10); cat('sad'); await this.wait(500); } }
+  async _fuse(ph) { ph.tick.forEach(t => { const s = this.S.get(t.id); if (s) { s.p.fuse = t.n; if (t.n < 4) { s.sq = .3; this.tween(s, { sq: 0 }, 200); } } }); if (ph.boom.length) { ph.boom.forEach(b => { const s = this.S.get(b.id); if (s) s.p.fuse = 0; this.puff(b.i, '#ff7a2b', 16, 1.5); const [r, c] = this.rc(b.i), [x, y] = this.px(c, r); this.text(tr('−2 moves'), x, y, this.cs * .5, '#ffb0a0'); }); Snd.fx('burst'); this.jolt(10); cat('sad'); await this.wait(500); } }
   async _boss(ph) {
     $('#bosswait').textContent = ph.boss.timer; $('#bosswait').parentNode.classList.toggle('soon', ph.boss.timer === 1); if (!ph.act && ph.act !== 0) return;
     anim('#bossface', 'lunge'); Snd.fx('roar'); this.jolt(7); await this.wait(320); const p = this.target('#bossface');
     ph.put.forEach((q, k) => { const [r, c] = this.rc(q.i), [x1, y1] = this.px(c, r); this.at(k * 70, () => this.fl.push({ key: q.p ? (q.p.t === 'vine' ? 'vine' : 'crate' + q.p.hp) : q.ice ? 'ice' : 'glow:#ff7a2b', x: p[0], y: p[1], x0: p[0], y0: p[1], x1, y1, bx: (k % 2 ? 1 : -1) * 60, t: 0, d: .42, size: this.cs * .9, done: () => { if (q.p) { this.S.delete(q.old); const s = this.add(q.p, q.i); s.sq = .4; this.tween(s, { sq: 0 }, 260, E.back); Snd.fx('crate'); } else { const s = this.S.get(q.id); if (s) { if (q.ice) s.p.ice = 1; if (q.fuse) s.p.fuse = q.fuse; } Snd.fx(q.ice ? 'ice' : 'fuse'); } this.puff(q.i, q.ice ? '#d4f1ff' : '#e0b080', 6); } })); });
     await this.wait(ph.put.length * 70 + 480); $('#bossweak').src = Art.img('g' + ph.boss.weak, 48);
   }
-  async _shuffle(ph) { const [x, y] = this.px((this.b.w - 1) / 2, this.b.h / 2 - .5); this.text('Shuffle!', x, y, this.cs * .7); Snd.fx('swap'); const cx = (this.b.w - 1) / 2, cy = (this.b.h - 1) / 2; ph.at.forEach(a => { const s = this.S.get(a.id), [r, c] = this.rc(a.i); if (!s) return; s.p.c = s.p.sp === 'p' ? -1 : a.c; this.tween(s, { x: cx + (s.x - cx) * .2, y: cy + (s.y - cy) * .2, rot: 3 }, 260, E.in, () => this.tween(s, { x: c, y: r, rot: 0 }, 340, E.back)); }); await this.wait(640); }
+  async _shuffle(ph) { const [x, y] = this.px((this.b.w - 1) / 2, this.b.h / 2 - .5); this.text(tr('Shuffle!'), x, y, this.cs * .7); Snd.fx('swap'); const cx = (this.b.w - 1) / 2, cy = (this.b.h - 1) / 2; ph.at.forEach(a => { const s = this.S.get(a.id), [r, c] = this.rc(a.i); if (!s) return; s.p.c = s.p.sp === 'p' ? -1 : a.c; this.tween(s, { x: cx + (s.x - cx) * .2, y: cy + (s.y - cy) * .2, rot: 3 }, 260, E.in, () => this.tween(s, { x: c, y: r, rot: 0 }, 340, E.back)); }); await this.wait(640); }
   bossHp(hp) { this.bhp = hp; $('#bosshp i').style.width = hp / this.b.def.boss.hp * 100 + '%'; $('#bossnum').textContent = hp; }
   feed() { this.tricks.forEach((t, k) => { const was = this.charge[k]; this.charge[k] = Math.min(1, was + this.rate / t.need); if (was < 1 && this.charge[k] >= 1) { Snd.fx('ready'); anim('#t' + k, 'pop'); } }); this.paintTricks(); }
-  paintTricks() { this.tricks.forEach((t, k) => { const e = $('#t' + k); if (!e) return; e.style.setProperty('--c', this.charge[k]); e.classList.toggle('ready', this.charge[k] >= 1); e.classList.toggle('aim', this.aim === k); e.setAttribute('aria-label', t.name + (this.charge[k] >= 1 ? ', ready' : ', ' + Math.round(this.charge[k] * 100) + '% charged')); }); $('#slot').classList.toggle('aiming', this.aim !== null); }
+  paintTricks() { this.tricks.forEach((t, k) => { const e = $('#t' + k); if (!e) return; e.style.setProperty('--c', this.charge[k]); e.classList.toggle('ready', this.charge[k] >= 1); e.classList.toggle('aim', this.aim === k); e.setAttribute('aria-label', this.charge[k] >= 1 ? tr('{name}, ready', { name: tr(t.name) }) : tr('{name}, {n}% charged', { name: tr(t.name), n: Math.round(this.charge[k] * 100) })); }); $('#slot').classList.toggle('aiming', this.aim !== null); }
 
   // ---- turns
   async begin() { await this.wait(calm ? 50 : 200); this.S.forEach(s => { const y = Math.round(s.y + 9 + (Math.round(s.x)) * .3); s.path = { pts: [[s.y, s.x], [y, s.x]], seg: [0, y - s.y], len: y - s.y, t0: this.t, T: 620 }; }); await this.wait(680); Snd.fx('land'); this.busy = false; this.idle = 0; if (this.onReady) this.onReady(); }
@@ -121,13 +121,13 @@ class View {
   async finish(win) {
     this.over = true; this.aim = null; this.paintTricks(); await this.wait(550); this.showGoals(); const left = this.b.moves;
     if (win) { cat('joy'); Snd.fx('win'); if (this.b.boss) { anim('#bossface', 'down'); for (let k = 0; k < 5; k++) this.at(k * 90, () => { const p = this.target('#bossface'); this.fl.push({ ring: 70 + k * 16, x: p[0] + (Math.random() - .5) * 60, y: p[1] + (Math.random() - .5) * 40, t: 0, d: .4 }); this.jolt(8); }); }
-      banner(this.def.boss ? 'Guardian beaten!' : 'Lantern lit!'); await this.wait(1150); this.finale = true; const ph = this.b.finale(); this.skip = () => { this.speed = 7; }; if (ph.length) await this.play(ph); this.speed = 1; const L = this.b.luck; if (L.coins) { await this.wait(750); $('#luck b').textContent = '+' + L.coins; await this.wait(350); } else await this.wait(300); }
-    else { cat('sad'); Snd.fx('lose'); banner('Out of moves'); await this.wait(1300); }
+      banner(this.def.boss ? tr('Guardian beaten!') : tr('Lantern lit!')); await this.wait(1150); this.finale = true; const ph = this.b.finale(); this.skip = () => { this.speed = 7; }; if (ph.length) await this.play(ph); this.speed = 1; const L = this.b.luck; if (L.coins) { await this.wait(750); $('#luck b').textContent = '+' + L.coins; await this.wait(350); } else await this.wait(300); }
+    else { cat('sad'); Snd.fx('lose'); banner(tr('Out of moves')); await this.wait(1300); }
     this.onEnd(win, left, this.b.luck);
   }
   useTrick(k) {
-    if (this.over || this.busy) return; const t = this.tricks[k]; if (this.charge[k] < 1) { Snd.fx('bad'); anim('#t' + k, 'no'); tip(`${t.name}: ${t.text} Clear gems to charge it.`, 2600); return; }
-    if (t.aim) { this.aim = this.aim === k ? null : k; Snd.fx('tap'); this.paintTricks(); tip(this.aim === null ? '' : `${t.name}: pick a tile.`); return; }
+    if (this.over || this.busy) return; const t = this.tricks[k]; if (this.charge[k] < 1) { Snd.fx('bad'); anim('#t' + k, 'no'); tip(`${tr(t.name)}: ${tr(t.text)} ${tr('Clear gems to charge it.')}`, 2600); return; }
+    if (t.aim) { this.aim = this.aim === k ? null : k; Snd.fx('tap'); this.paintTricks(); tip(this.aim === null ? '' : tr('{name}: pick a tile.', { name: tr(t.name) })); return; }
     this.cast(k, 0);
   }
   cast(k, i) { const t = this.tricks[k]; if (t.id === 'tide' && this.b.col(i) < 0) { Snd.fx('bad'); return; } this.aim = null; this.charge[k] = 0; this.paintTricks(); tip(''); cat('joy'); this.act(() => this.b.trick(t.id, i), true); }
@@ -191,16 +191,16 @@ let mood = null; function cat(m) { if (m === mood) return; mood = m; const e = $
 let tipT; function tip(s, ms) { const e = $('#tip'); clearTimeout(tipT); e.textContent = s || ''; e.classList.toggle('on', !!s); if (s && ms) tipT = setTimeout(() => e.classList.remove('on'), ms); }
 function banner(s) { const e = $('#banner'); e.textContent = s; anim('#banner', 'go'); setTimeout(() => e.classList.remove('go'), 1500); }
 
-const GOAL = { gem: g => ['g' + g.c, 'Collect ' + Art.GEMS[g.c].name + ' gems'], moss: () => ['moss1', 'Clear all moss'], crate: () => ['crate1', 'Break all crates'], ice: () => ['ice', 'Free the frozen gems'], acorn: () => ['acorn', 'Bring acorns to the bottom'], vine: () => ['vine', 'Cut every vine'], boss: () => ['', 'Beat the guardian'] };
+const GOAL = { gem: g => ['g' + g.c, tr('Collect {gem} gems', { gem: tr(Art.GEMS[g.c].name) })], moss: () => ['moss1', tr('Clear all moss')], crate: () => ['crate1', tr('Break all crates')], ice: () => ['ice', tr('Free the frozen gems')], acorn: () => ['acorn', tr('Bring acorns to the bottom')], vine: () => ['vine', tr('Cut every vine')], boss: () => ['', tr('Beat the guardian')] };
 function size() { if (!cv) return; dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; if (V) { V.layout(); } }
 const Play = {
   GOAL, tip,
   start(o) {
     cv = $('#fx'); g = cv.getContext('2d'); if (V) V.dead = true; V = new View(o); const b = V.b, d = o.def;
-    $('#moves b').textContent = b.moves; $('#moves').classList.remove('low'); mood = null; cat(''); tip(''); $('#luck').className = ''; $('#luck').innerHTML = `${Art.icon('coin')}<span>Lucky finish</span><b>+0</b>`;
-    $('#goals').innerHTML = d.boss ? `<div id="bossface" class="bossface">${Art.boss(d.boss.kind)}</div><div class="bossbox"><strong>${d.name}</strong><div id="bosshp"><i style="width:100%"></i><span id="bossnum">${b.boss.hp}</span></div><div class="bossinfo"><span>Weak <u>to</u> <img id="bossweak" alt="" src="${Art.img('g' + b.boss.weak, 48)}"></span><span>Strikes <u>in</u> <b id="bosswait">${b.boss.timer}</b></span></div></div>` : b.goals.map((x, k) => { const [key, name] = GOAL[x.t](x); return `<div class="goal" id="g${k}" title="${name}"><i style="background-image:url(${Art.img(key, 96)})"></i><b>${x.left}</b></div>`; }).join('');
-    $('#goals').classList.toggle('isboss', !!d.boss); $('#lname').textContent = d.boss ? 'Guardian' : d.name;
-    $('#tricks').innerHTML = V.tricks.map((t, k) => `<button id="t${k}" class="trick" title="${t.name}: ${t.text}">${Art.icon(t.icon)}<span>${t.name}</span></button>`).join(''); V.tricks.forEach((t, k) => $('#t' + k).onclick = () => V.useTrick(k)); V.paintTricks();
+    $('#moves b').textContent = b.moves; $('#moves').classList.remove('low'); mood = null; cat(''); tip(''); $('#luck').className = ''; $('#luck').innerHTML = `${Art.icon('coin')}<span>${tr('Lucky finish')}</span><b>+0</b>`;
+    $('#goals').innerHTML = d.boss ? `<div id="bossface" class="bossface">${Art.boss(d.boss.kind)}</div><div class="bossbox"><strong>${tr.level(d)}</strong><div id="bosshp"><i style="width:100%"></i><span id="bossnum">${b.boss.hp}</span></div><div class="bossinfo"><span>${tr('Weak <u>to</u>')} <img id="bossweak" alt="" src="${Art.img('g' + b.boss.weak, 48)}"></span><span>${tr('Strikes <u>in</u>')} <b id="bosswait">${b.boss.timer}</b></span></div></div>` : b.goals.map((x, k) => { const [key, name] = GOAL[x.t](x); return `<div class="goal" id="g${k}" title="${name}"><i style="background-image:url(${Art.img(key, 96)})"></i><b>${x.left}</b></div>`; }).join('');
+    $('#goals').classList.toggle('isboss', !!d.boss); $('#lname').textContent = d.boss ? tr('Guardian') : tr.level(d);
+    $('#tricks').innerHTML = V.tricks.map((t, k) => `<button id="t${k}" class="trick" title="${tr(t.name)}: ${tr(t.text)}">${Art.icon(t.icon)}<span>${tr(t.name)}</span></button>`).join(''); V.tricks.forEach((t, k) => $('#t' + k).onclick = () => V.useTrick(k)); V.paintTricks();
     size(); requestAnimationFrame(size); cancelAnimationFrame(raf); prev = performance.now(); const v = V; const loop = n => { if (v.dead) return; raf = requestAnimationFrame(loop); if (!v.paused) v.frame((n - prev) / 1000); prev = n; }; raf = requestAnimationFrame(loop); V.begin(); return V;
   },
   stop() { if (V) V.dead = true; V = null; cancelAnimationFrame(raf); if (g) g.clearRect(0, 0, 1e5, 1e5); }, get view() { return V; }, size

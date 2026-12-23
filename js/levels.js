@@ -77,7 +77,7 @@ function levelDef(n) {
   const z = SIZE[n] || 1, small = l === 0 && order < 3, w = small ? 7 : 8, h = small ? 7 : 8;
   const cols = [0, 1, 2, 3, 4, 5].sort(() => R() - .5).slice(0, l === 0 && order < 2 ? 4 : l > 3 && !boss && R() < .25 ? 6 : 5);
   const d = { n, land: l, node: node.id, w, h, colors: cols, holes: [], moss: {}, crates: {}, vines: [], ice: [], goals: [], fuses: 0, hard, moves: MOVES ? MOVES[n - 1] : 24 };
-  const names = LANDS[l], k = n - l * 25 - 1; d.name = boss ? names.guardian : names.a[k % 8] + ' ' + names.b[(k * 3 + Math.floor(k / 8)) % 8];
+  const names = LANDS[l], k = n - l * 25 - 1; if (!boss) d.place = [names.a[k % 8], names.b[(k * 3 + Math.floor(k / 8)) % 8]]; d.name = boss ? names.guardian : d.place.join(' ');
   const shape = boss ? 'corners' : l === 0 && order < 2 ? 'full' : pick(l < 1 ? ['full', 'corners', 'round'] : l < 3 ? ['full', 'corners', 'round', 'notch', 'cup', 'heart'] : Object.keys(SHAPES)); d.shape = shape;
   const ok = []; for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) SHAPES[shape](r, c, w, h) ? d.holes.push(r * w + c) : ok.push([r, c]);
   const used = new Set();
