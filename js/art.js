@@ -195,7 +195,7 @@ function mapLand(cv, W, H, land, dpr, nodes, edges, top) {
 // ---- characters (SVG)
 const sym = h => `<g>${h}</g><g transform="translate(200 0) scale(-1 1)">${h}</g>`;
 const eye = (x, y, r, c, lid) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 1.15}" fill="${c || '#241529'}"/><circle cx="${x - r * .3}" cy="${y - r * .4}" r="${r * .32}" fill="#fff"/>${lid || ''}`;
-const catEye = x => `<ellipse cx="${x}" cy="80" rx="15" ry="14.5" fill="#2b2533"/><ellipse cx="${x}" cy="80" rx="12.5" ry="12.5" fill="#ff8a1c"/><path d="M${x - 10} 87Q${x} 95 ${x + 10} 87 ${x} 90 ${x - 10} 87Z" fill="#ffc04d"/><ellipse cx="${x}" cy="80" rx="5" ry="10" fill="#1d1722"/><circle cx="${x - 4.5}" cy="74" r="3.6" fill="#fff"/>`;
+const catEye = x => `<ellipse cx="${x}" cy="80" rx="15" ry="14.5" fill="#2b2533"/><ellipse cx="${x}" cy="80" rx="12.5" ry="12.5" fill="#35b558"/><path d="M${x - 10} 87Q${x} 95 ${x + 10} 87 ${x} 90 ${x - 10} 87Z" fill="#a5ea86"/><ellipse cx="${x}" cy="80" rx="5" ry="10" fill="#1d1722"/><circle cx="${x - 4.5}" cy="74" r="3.6" fill="#fff"/>`;
 const catHead = m => `<g>
 <path d="M36 74C31 48 32 24 38 10 40 6 44 6 47 9L88 42Z" fill="#7d8592"/><path d="M44 56C41 42 41 30 44 20L70 42Z" fill="#d99aa0"/>
 <path d="M164 74C169 48 168 24 162 10 160 6 156 6 153 9L112 42Z" fill="#69717e"/><path d="M156 56C159 42 159 30 156 20L130 42Z" fill="#c98990"/>
